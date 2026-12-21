@@ -1,0 +1,9 @@
+{
+  "name": "com.openinedge.nativehost",
+  "description": "Open in Microsoft Edge Native Messaging Host",
+  "path": "C:\\Users\\xin.zhou\\Downloads\\my app\\extension\\openinedge\\native-host\\open_in_edge.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://bnjpjeiehpcofgfjlgbocfliggcaikmj/"
+  ]
+}

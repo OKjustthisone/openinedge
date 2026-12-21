@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在 Edge 中打开 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <img src="../icons/icon48.png" alt="Logo" class="logo">
+        <div>
+          <h1 class="title">在 Edge 中打开</h1>
+          <p class="subtitle">Open in Microsoft Edge · 配置偏好</p>
+        </div>
+      </div>
+      <span class="version-tag">v1.1.0</span>
+    </header>
+
+    <!-- Main Settings Form -->
+    <main class="content">
+      <!-- General Section -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          常规行为
+        </h2>
+
+        <!-- Close tab option -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="closeTab" class="setting-label">打开后关闭 Chrome 标签页</label>
+            <p class="setting-desc">在 Edge 中调起网页后，自动关闭 Chrome 当前标签页（默认保留不关闭）。</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="closeTab">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Context menu option -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="showContextMenu" class="setting-label">启用右键菜单</label>
+            <p class="setting-desc">在网页空白处或超链接上右键时，显示“在 Edge 中打开”菜单项。</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showContextMenu">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Keyboard shortcut info -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">快捷键一键唤起</span>
+            <p class="setting-desc">默认 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> 打开当前页面，<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> 打开当前窗口所有标签页。可点击按钮在 Chrome 快捷键中心自定义。</p>
+          </div>
+          <button id="openShortcutsBtn" class="btn btn-secondary">
+            配置快捷键
+          </button>
+        </div>
+      </section>
+
+      <!-- Batch Open Section -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="16" height="16" rx="2"></rect>
+            <path d="M6 20h14a2 2 0 0 0 2-2V6"></path>
+            <path d="M6 9h8M6 13h8M6 17h5"></path>
+          </svg>
+          批量打开
+        </h2>
+
+        <!-- Batch action -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">当前窗口所有标签页</span>
+            <p class="setting-desc" id="tabCountDesc">正在统计当前窗口的标签页…</p>
+          </div>
+          <button id="openAllTabsBtn" class="btn btn-primary" type="button">
+            全部在 Edge 中打开
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- New window option -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="openAllInNewWindow" class="setting-label">在全新的 Edge 窗口中打开</label>
+            <p class="setting-desc">批量打开时新建一个 Edge 窗口，并按 Chrome 中的标签顺序排列。Native Messaging 模式下生效；协议模式由 Edge 自行决定落点。</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="openAllInNewWindow">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Close all option -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="closeAllTabs" class="setting-label">批量打开后关闭这些 Chrome 标签页</label>
+            <p class="setting-desc">默认关闭。开启后，本次批量发送到 Edge 的标签页会从 Chrome 中关闭，请谨慎使用。</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="closeAllTabs">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Engine / Mode Section -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          唤起方式
+        </h2>
+
+        <!-- Mode radio group -->
+        <div class="mode-options">
+          <label class="mode-card selected" id="modeProtocolCard">
+            <input type="radio" name="launchMode" value="protocol" id="modeProtocol" checked>
+            <div class="mode-content">
+              <div class="mode-header">
+                <span class="mode-title">系统协议模式 (microsoft-edge:)</span>
+                <span class="badge badge-success">推荐 · 开箱即用</span>
+              </div>
+              <p class="mode-desc">利用 Windows 系统内置的 Edge 协议唤起。无需安装任何本地辅助程序，加载扩展即刻使用。</p>
+            </div>
+          </label>
+
+          <label class="mode-card" id="modeNativeCard">
+            <input type="radio" name="launchMode" value="native" id="modeNative">
+            <div class="mode-content">
+              <div class="mode-header">
+                <span class="mode-title">Native Messaging 本地宿主模式</span>
+                <span class="badge badge-info">进阶 · 零弹窗</span>
+              </div>
+              <p class="mode-desc">通过本地脚本直接启动 Edge 进程，彻底杜绝浏览器的外部协议提示框。</p>
+              
+              <div class="native-instructions" id="nativeInstructions">
+                <p class="step-title">启用步骤：</p>
+                <ol>
+                  <li>进入扩展目录下的 <code>native-host/</code> 文件夹。</li>
+                  <li>双击运行 <code>install.bat</code> 完成一键注册。</li>
+                  <li>点击下方“检测宿主状态”按钮确认就绪。</li>
+                </ol>
+                <button id="testNativeBtn" class="btn btn-outline" type="button">检测宿主状态</button>
+                <span id="nativeStatus" class="status-text"></span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Usage Tips Section -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          使用说明
+        </h2>
+        <ul class="tips-list">
+          <li><strong>工具栏一键点击</strong>：直接点击浏览器右上角扩展栏的 Edge 蓝绿色图标即可打开当前页面。</li>
+          <li><strong>批量打开</strong>：在页面空白处或扩展图标上右键，选择“在 Edge 中打开当前窗口所有标签页”；也可按 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd>。</li>
+          <li><strong>右键直达</strong>：在任意超链接上右键，可选择“在 Edge 中打开此链接”，无需先在 Chrome 中打开再跳转。</li>
+          <li><strong>批量建议</strong>：一次打开大量标签页时，使用 Native Messaging 模式可获得“一个 Edge 窗口 + 全部标签页”的完整体验，且不会出现协议确认弹窗。</li>
+          <li><strong>内部限制说明</strong>：Chrome 出于安全限制，禁止外部唤起 <code>chrome://</code>、<code>chrome-extension://</code> 等内部系统页面，批量打开时会自动跳过。</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">设置已自动保存</div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
